@@ -1,6 +1,6 @@
-//2: React Hook Form
+// React Hook Form
 
-import { useForm, type FieldValue, type FieldValues } from "react-hook-form";
+import { useForm, type FieldValues } from "react-hook-form";
 
 const Form3 = () => {
   // const form = useForm();

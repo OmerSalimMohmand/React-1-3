@@ -1,5 +1,5 @@
 import { useRef, useState, type SubmitEvent } from "react";
-//2: Controlled Components: Using the state hook to get the input values
+// Controlled Components: Using the state hook to get the input values
 // It may cause rerendering after every change but remember the old saying: "Premature optimization is the root of all evil!", Donald Knuth
 const From2 = () => {
   const [person, setPerson] = useState({ name: "", age: "" });
