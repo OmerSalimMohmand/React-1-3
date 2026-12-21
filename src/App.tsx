@@ -1,7 +1,6 @@
 import "./App.css";
-import Form5 from "./components/Form5";
+import ExpenseTracker from "./expense-tracker";
 function App() {
-  return <Form5></Form5>;
+  return <ExpenseTracker />;
 }
-
 export default App;

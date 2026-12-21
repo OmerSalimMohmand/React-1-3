@@ -1,6 +1,6 @@
 // Schema-based Validation with Zod
 
-import { FormState, useForm, type FieldValues } from "react-hook-form";
+import { useForm, type FieldValues } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
