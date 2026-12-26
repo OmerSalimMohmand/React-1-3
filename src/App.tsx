@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
 import "./App.css";
-import apiClient, { CanceledError } from "./services/api-client";
+import userService, { type User } from "./services/user-service";
+import useUsers from "./hooks/useUsers";
 function App() {
   // first work:
   // const inputRef = useRef<HTMLInputElement>(null);
@@ -48,40 +48,15 @@ function App() {
 
   //fourth work:
   //defined to get auto-completion and type safety in our response retrieval. eg: response.data[0].name. We specify the type when fetching the users: get<User[]>
-  interface User {
-    id: number;
-    name: string;
-  }
 
-  const [users, setUsers] = useState<User[]>([]);
-  const [error, setError] = useState("");
-  const [isLoading, setLoading] = useState(false);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    setLoading(true);
-    apiClient
-      .get<User[]>("/users", {
-        signal: controller.signal,
-      })
-      .then((response) => {
-        setUsers(response.data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (err instanceof CanceledError) return;
-        setError(err.message);
-        setLoading(false);
-      });
-    return () => controller.abort();
-  }, []);
+  const { users, error, isLoading, setUsers, setError } = useUsers();
 
   const addUser = () => {
     const originalUsers = [...users];
     const newUser = { id: 0, name: "Mosh" };
     setUsers([newUser, ...users]);
-    apiClient
-      .post("/users", newUser)
+    userService
+      .create(newUser)
       // .then((response) => setUsers([response.data, ...users]));
       .then(({ data: savedUser }) => setUsers([savedUser, ...users])) //savedUser is an alias here
       .catch((err) => {
@@ -93,7 +68,7 @@ function App() {
   const deleteUser = (user: User) => {
     const originalUsers = [...users];
     setUsers(users.filter((u) => u.id != user.id));
-    apiClient.delete("/users/" + user.id).catch((err) => {
+    userService.delete(user.id).catch((err) => {
       setUsers(originalUsers);
       setError(err.message);
     });
@@ -103,7 +78,7 @@ function App() {
     const originalUsers = [...users];
     const updatedUser = { ...user, name: user.name + "!" };
     setUsers(users.map((u) => (u.id === user.id ? updatedUser : u)));
-    apiClient.patch("/users/" + user.id, updatedUser).catch((err) => {
+    userService.update(user).catch((err) => {
       setError(err.message);
       setUsers(originalUsers);
     });
